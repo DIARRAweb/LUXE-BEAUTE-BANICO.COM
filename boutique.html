@@ -1,0 +1,887 @@
+
+<!DOCTYPE html>
+<html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE BEAUTE BANICO - Luxe Beauté</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* HAMBURGER MENU */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 25px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      display: block;
+      height: 3px;
+      width: 100%;
+      background: green;
+      border-radius: 2px;
+    }
+
+    /* RESPONSIVE POUR MOBILE */
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        position: absolute;
+        top: 60px;
+        left: 0;
+        padding: 10px 0;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        border-radius: 0 0 12px 12px;
+        z-index: 200;
+      }
+      nav ul li {
+        margin: 10px 0;
+        text-align: center;
+      }
+      nav ul li a {
+        color: white;
+        font-weight: bold;
+        display: block;
+        padding: 10px 20px;
+      }
+      .hamburger {
+        display: flex;
+      }
+      nav ul.active {
+        display: flex;
+      }
+    }
+	
+	#product-counter-bottom {
+    position: fixed;
+    bottom: 0; /* en bas de la page */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 128, 0, 0.5); /* vert semi-transparent */
+    color: white;
+    font-size: 1.2em;
+    font-weight: bold;
+    padding: 10px 25px;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+    z-index: 9999;
+    text-align: center;
+  }
+
+
+	
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <h1 class="logo">LUXE BEAUTE BANICO</h1>
+
+      <!-- MENU HAMBURGER -->
+	  <div class="hamburger" id="hamburger">☰</div>
+      <!-- LIENS DE NAVIGATION -->
+      <ul id="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="boutique.html">Boutique</a></li>
+        <li><a href="panier.html">Panier 🛒</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="products">
+    <h2>Nos Produits</h2>
+
+    <!-- BARRE DE RECHERCHE -->
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Rechercher un produit...">
+    </div>
+
+    <div class="product-grid">
+     <!-- COMPTEUR DE PRODUITS FIXE EN BAS -->
+<div id="product-counter-bottom">
+  <span id="product-count">48</span> produit(s) disponible(s) dans la boutique
+</div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0168.jpg" alt="Lait Amlacin">
+        <h3>Lait Amlacin</h3>
+        <p class="price">30 000 FCFA</p>
+        <button onclick="addToCart('Lait Amlacin',30000, 'picture/IMG-20251007-WA0168.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0177.jpg" alt="Huile Alpha Arbitin 3plus callagène">
+        <h3>Huile Alpha Arbitin 3plus callagène</h3>
+        <p class="price">10 000 FCFA</p>
+        <button onclick="addToCart('Huile Alpha Arbitin 3plus callagène',10000, 'picture/IMG-20251007-WA0177.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0178.jpg" alt="">
+        <h3>Huile vaseline vitamine b3</h3>
+        <p class="price">7 500 FCFA</p>
+        <button onclick="addToCart('Huile vaseline vitamine b3',7500, 'picture/IMG-20251007-WA0178.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0183.jpg" alt="Lait Evoluderm Corotte">
+        <h3>Lait Evoluderm Corotte</h3>
+        <p class="price">5 000 FCFA</p>
+        <button onclick="addToCart('Lait Evoluderm Corotte',5000, 'picture/IMG-20251007-WA0183.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0166.jpg" alt="Lsit So Carrot">
+        <h3>Lait So Carrot</h3>
+        <p class="price">6 500 FCFA</p>
+        <button onclick="addToCart('Lsit So Carrot',6500, 'picture/IMG-20251007-WA0166.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0167.jpg" alt="Lait So White">
+        <h3>Lait So White</h3>
+        <p class="price">6 500 FCFA</p>
+        <button onclick="addToCart('Lait So White',6500, 'picture/IMG-20251007-WA0167.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0169.jpg" alt="Lait vaseline vitamine b3">
+        <h3>Lait vaseline vitamine b3</h3>
+        <p class="price">7 500 FCFA</p>
+        <button onclick="addToCart('Lait vaseline vitamine b3',7500, 'picture/IMG-20251007-WA0169.jpg')">Ajouter au panier</button>
+      </div>
+
+       <div class="product-card">
+        <img src="picture/IMG-20251007-WA0170.jpg" alt="Savon kojic 3pièces">
+        <h3>Savon kojic 3pièces</h3>
+        <p class="price">6 000 FCFA</p>
+        <button onclick="addToCart('Savon kojic 3pièces',6000, 'picture/IMG-20251007-WA0170.jpg')">Ajouter au panier</button>
+      </div>
+
+       <div class="product-card">
+        <img src="picture/IMG-20251007-WA0171.jpg" alt="Gel de douche Lansyade">
+        <h3>Gel de douche Lansyade</h3>
+        <p class="price">10 000 FCFA</p>
+        <button onclick="addToCart('Gel de douche Lansyade',10000, 'picture/IMG-20251007-WA0171.jpg')">Ajouter au panier</button>
+      </div>
+
+       <div class="product-card">
+        <img src="picture/IMG-20251007-WA0172.jpg" alt="Tube Kojivite ultra">
+        <h3>Tube Kojivite ultra</h3>
+        <p class="price">10 000 FCFA</p>
+        <button onclick="addToCart('Tube Kojivite ultra',10000, 'picture/IMG-20251007-WA0172.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0176.jpg" alt="Black Mask Noir">
+        <h3>Black Mask Noir</h3>
+        <p class="price">1 500 FCFA</p>
+        <button onclick="addToCart('Black Mask Noir',1500, 'picture/IMG-20251007-WA0176.jpg')">Ajouter au panier</button>
+      </div>
+     
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0174.jpg" alt="Lotion DH7">
+        <h3>Lotion DH7</h3>
+        <p class="price">3 000 FCFA</p>
+        <button onclick="addToCart('Lotion DH7',3000, 'picture/IMG-20251007-WA0174.jpg')">Ajouter au panier</button>
+      </div>
+     
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0180.jpg" alt="Lait Johnsons bébé">
+        <h3>Lait Johnsons bébé</h3>
+        <p class="price">4 000 FCFA</p>
+        <button onclick="addToCart('Lait Johnsons bébé',4000, 'picture/IMG-20251007-WA0180.jpg')">Ajouter au panier</button>
+      </div>
+     
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0194.jpg" alt="Lait Dr Teals">
+        <h3>Lait Dr Teals</h3>
+        <p class="price">10 000 FCFA</p>
+        <button onclick="addToCart('Lait Dr Teals',10000, 'picture/IMG-20251007-WA0194.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0195.jpg" alt="Lait Glutathione">
+        <h3>Lait Glutathione</h3>
+        <p class="price">15 0000 FCFA</p>
+        <button onclick="addToCart('Lait Glutathione',15000, 'picture/IMG-20251007-WA0195.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0196.jpg" alt="Savon Extra White">
+        <h3>Savon Extra White</h3>
+        <p class="price">5 000 FCFA</p>
+        <button onclick="addToCart('Savon Extra White',5000, 'picture/IMG-20251007-WA0196.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0197.jpg" alt="Gants de gommage">
+        <h3>Gants de gommage</h3>
+        <p class="price">1 500 FCFA</p>
+        <button onclick="addToCart('Gants de gommage',1500, 'picture/IMG-20251007-WA0197.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0199.jpg" alt="Gants de gommage">
+        <h3>Gants de gommage</h3>
+        <p class="price">1 500 FCFA</p>
+        <button onclick="addToCart('Gants de gommage',1500, 'picture/IMG-20251007-WA0199.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0198.jpg" alt="Gants de gommage">
+        <h3>Gants de gommage</h3>
+        <p class="price">1 500 FCFA</p>
+        <button onclick="addToCart('Gants de gommage',1500, 'picture/IMG-20251007-WA0198.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0200.jpg" alt="Gants de gommage">
+        <h3>Gants de gommage</h3>
+        <p class="price">1 500 FCFA</p>
+        <button onclick="addToCart('Gants de gommage',1500, 'picture/IMG-20251007-WA0200.jpg')">Ajouter au panier</button>
+      </div>
+
+       <div class="product-card">
+        <img src="picture/IMG-20251007-WA0201.jpg" alt="Crème à main Topicrem Hydratant">
+        <h3>Crème à main Topicrem Hydratant</h3>
+        <p class="price">5 000 FCFA</p>
+        <button onclick="addToCart('Crème à main Topicrem Hydratant',5000, 'picture/IMG-20251007-WA0201.jpg')">Ajouter au panier</button>
+      </div>
+
+       <div class="product-card">
+        <img src="picture/IMG-20251007-WA0202.jpg" alt="Evoluderm gel nettoyant">
+        <h3>Evoluderm gel nettoyant</h3>
+        <p class="price">5 000 FCFA</p>
+        <button onclick="addToCart('Evoluderm gel nettoyant',5000, 'picture/IMG-20251007-WA0202.jpg')">Ajouter au panier</button>
+      </div>
+
+       <div class="product-card">
+        <img src="picture/IMG-20251007-WA0203.jpg" alt="Lait Evoluderm coco">
+        <h3>Lait Evoluderm coco</h3>
+        <p class="price">5 000 FCFA</p>
+        <button onclick="addToCart('Lait Evoluderm coco',5000, 'picture/IMG-20251007-WA0203.jpg')">Ajouter au panier</button>
+      </div>
+
+       <div class="product-card">
+        <img src="picture/IMG-20251007-WA0204.jpg" alt="Crème de visage Byphass Niacinamide">
+        <h3>Crème de visage Byphass Niacinamide</h3>
+        <p class="price">5 000 FCFA</p>
+        <button onclick="addToCart('Crème de visage Byphass Niacinamide',5000, 'picture/IMG-20251007-WA0204.jpg')">Ajouter au panier</button>
+      </div>
+
+       <div class="product-card">
+        <img src="picture/IMG-20251007-WA0205.jpg" alt="Lait Topicream mela">
+        <h3>Lait Topicream mela</h3>
+        <p class="price">17 500 FCFA</p>
+        <button onclick="addToCart('Lait Topicream mela',17500, 'picture/IMG-20251007-WA0205.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0209.jpg" alt="Lait Nohooh">
+        <h3>Lait Nohooh</h3>
+        <p class="price">12 500 FCFA</p>
+        <button onclick="addToCart('Lait Nohooh',12500, 'picture/IMG-20251007-WA0209.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0210.jpg" alt="Crème mixa">
+        <h3>Crème mixa</h3>
+        <p class="price">5 000 FCFA</p>
+        <button onclick="addToCart('Crème mixa',5000, 'picture/IMG-20251007-WA0210.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0211.jpg" alt="Lait Zarwa citron">
+        <h3>Lait Zarwa citron</h3>
+        <p class="price">4 000 FCFA</p>
+        <button onclick="addToCart('Lait Zarwa citron',4000, 'picture/IMG-20251007-WA0211.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0213.jpg" alt="Gel douche Arden">
+        <h3>Gel douche Arden</h3>
+        <p class="price">5 000 FCFA</p>
+        <button onclick="addToCart('Gel douche Arden',5000, 'picture/IMG-20251007-WA0213.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0214.jpg" alt="Savon maroain miel">
+        <h3>Savon maroain miel</h3>
+        <p class="price">1 500 FCFA</p>
+        <button onclick="addToCart('Savon maroain miel',1500, 'picture/IMG-20251007-WA0214.jpg')">Ajouter au panier</button>
+      </div>
+
+       <div class="product-card">
+        <img src="picture/IMG-20251007-WA0218.jpg" alt="Savon maroain aleove">
+        <h3>Savon maroain aleove</h3>
+        <p class="price">1 500 FCFA</p>
+        <button onclick="addToCart('Savon maroain aleove',1500, 'picture/IMG-20251007-WA0218.jpg')">Ajouter au panier</button>
+      </div>
+
+       <div class="product-card">
+        <img src="picture/IMG-20251007-WA0219.jpg" alt="Savon maroain citron">
+        <h3>Savon maroain citron</h3>
+        <p class="price">1 500 FCFA</p>
+        <button onclick="addToCart('Savon maroain citron',1500, 'picture/IMG-20251007-WA0219.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251007-WA0220.jpg" alt="Tube Kit quinto">
+        <h3>Tube Kit quinto</h3>
+        <p class="price">1 500 FCFA</p>
+        <button onclick="addToCart('Tube Kit quinto',1500, 'picture/IMG-20251007-WA0220.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251008-WA0008.jpg" alt="Huile de massage">
+        <h3>Huile de massage</h3>
+        <p class="price">5 000 FCFA</p>
+        <button onclick="addToCart('Huile de massage',5000, 'picture/IMG-20251008-WA0008.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251008-WA0009.jpg" alt="Lotion toner sadôer">
+        <h3>Lotion toner sadôer</h3>
+        <p class="price">2 000 FCFA</p>
+        <button onclick="addToCart('Lotion toner sadôer',200, 'picture/IMG-20251008-WA0009.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251008-WA0010.jpg" alt="Sérum Disaar vitamin C">
+        <h3>Sérum Disaar vitamin C</h3>
+        <p class="price">3 000 FCFA</p>
+        <button onclick="addToCart('Sérum Disaar vitamin C',3000, 'picture/IMG-20251008-WA0010.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251008-WA0011.jpg" alt="Crème de visage Glow Up">
+        <h3>Crème de visage Glow Up</h3>
+        <p class="price">4 000 FCFA</p>
+        <button onclick="addToCart('Crème de visage Glow Up',4000, 'picture/IMG-20251008-WA0011.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251008-WA0012.jpg" alt="Crème de soleil Sadôer">
+        <h3>Crème de soleil Sadôer</h3>
+        <p class="price">2 000 FCFA</p>
+        <button onclick="addToCart('Crème de soleil Sadôer',2000, 'picture/IMG-20251008-WA0012.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251008-WA0013.jpg" alt="Sérum Jhalak">
+        <h3>Sérum Jhalak</h3>
+        <p class="price">3 000 FCFA</p>
+        <button onclick="addToCart('Sérum Jhalak',3000, 'picture/IMG-20251008-WA0013.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251008-WA0014.jpg" alt="Savon Nifa papaye Aleovera">
+        <h3>Savon Nifa papaye Aleovera</h3>
+        <p class="price">1 500 FCFA</p>
+        <button onclick="addToCart('Savon Nifa papaye Aleovera',1500, 'picture/IMG-20251008-WA0014.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251008-WA0015.jpg" alt="Huile de message">
+        <h3>Huile de message</h3>
+        <p class="price">3 000 FCFA</p>
+        <button onclick="addToCart('Huile de message',3000, 'picture/IMG-20251008-WA0015.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251008-WA0016.jpg" alt="Huile de massage">
+        <h3>Huile de massage</h3>
+        <p class="price">2 000 FCFA</p>
+        <button onclick="addToCart('Huile de massage',2000, 'picture/IMG-20251008-WA0016.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251008-WA0017.jpg" alt="Savon Nila Tumeric miel">
+        <h3>Savon Nila Tumeric miel</h3>
+        <p class="price">1 500 FCFA</p>
+        <button onclick="addToCart('Savon Nila Tumeric miel',1500, 'picture/IMG-20251008-WA0017.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251008-WA0018.jpg" alt="Sérum ampoule Jhalak">
+        <h3>Sérum ampoule Jhalak</h3>
+        <p class="price">3 000 FCFA</p>
+        <button onclick="addToCart('Sérum ampoule Jhalak',3000, 'picture/IMG-20251008-WA0018.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251008-WA0019.jpg" alt="Sérum Laser white">
+        <h3>Sérum Laser white</h3>
+        <p class="price">3 000 FCFA</p>
+        <button onclick="addToCart('Sérum Laser white',3000, 'picture/IMG-20251008-WA0019.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0039.jpg" alt="Savon kaco krys">
+        <h3>Savon kaco krys</h3>
+        <p class="price">1 500 FCFA</p>
+        <button onclick="addToCart('Savon kaco krys',1500, 'picture/IMG-20251009-WA0039.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0040.jpg" alt="Lotion super Grace">
+        <h3>Lotion super Grace</h3>
+        <p class="price">2 000 FCFA</p>
+        <button onclick="addToCart('Lotion super Grace',2000, 'picture/IMG-20251009-WA0040.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0041.jpg" alt="Crème De Visage 4k plus">
+        <h3>Crème De Visage 4k plus</h3>
+        <p class="price">10 000 FCFA</p>
+        <button onclick="addToCart('Crème De Visage 4k plus',10000, 'picture/IMG-20251009-WA0041.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0042.jpg" alt="Crème Coco Butter Angleterre">
+        <h3>Crème Coco Butter Angleterre</h3>
+        <p class="price">3 000 FCFA</p>
+        <button onclick="addToCart('Crème Coco Butter Angleterre',3000, 'picture/IMG-20251009-WA0042.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0043.jpg" alt="Huile Baby white">
+        <h3>Huile Baby white</h3>
+        <p class="price">3000 FCFA</p>
+        <button onclick="addToCart('Huile Baby white',3000, 'picture/IMG-20251009-WA0043.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0044.jpg" alt="Pommade macadamia">
+        <h3>Pommade macadamia</h3>
+        <p class="price">2 000 FCFA</p>
+        <button onclick="addToCart('Pommade macadamia',2000, 'picture/IMG-20251009-WA0044.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0045.jpg" alt="Gommage USA">
+        <h3>Gommage USA</h3>
+        <p class="price">3 000 FCFA</p>
+        <button onclick="addToCart('Gommage USA',3000, 'picture/IMG-20251009-WA0045.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0046.jpg" alt="Gel aloe vera">
+        <h3>Gel aloe vera</h3>
+        <p class="price">1 000 FCFA</p>
+        <button onclick="addToCart('Gel aloe vera',1000, 'picture/IMG-20251009-WA0046.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0047.jpg" alt="Vitamine e boîte">
+        <h3>Vitamine e boîte</h3>
+        <p class="price">1 500 FCFA</p>
+        <button onclick="addToCart('Vitamine e boîte',1500, 'picture/IMG-20251009-WA0047.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0048.jpg" alt="Gommage en poudre Thaïlandais">
+        <h3>Gommage en poudre Thaïlandais</h3>
+        <p class="price">2 000 FCFA</p>
+        <button onclick="addToCart('Gommage en poudre Thaïlandais',2000, 'picture/IMG-20251009-WA0048.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0049.jpg" alt="Crème De Solaire skin Docteur">
+        <h3>Crème De Solaire skin Docteur</h3>
+        <p class="price">5 000 FCFA</p>
+        <button onclick="addToCart('Crème De Solaire skin Docteur',5000, 'picture/IMG-20251009-WA0049.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0050.jpg" alt="Serum Dr Meinaier">
+        <h3>Serum Dr Meinaier</h3>
+        <p class="price">10 000 FCFA</p>
+        <button onclick="addToCart('Serum Dr Meinaier',10000, 'picture/IMG-20251009-WA0050.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0051.jpg" alt="Glycérine belle femme">
+        <h3>Glycérine belle femme</h3>
+        <p class="price">2 000 FCFA</p>
+        <button onclick="addToCart('Glycérine belle femme',3000, 'picture/IMG-20251009-WA0051.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0052.jpg" alt="Lait kcjio scm">
+        <h3>Lait kcjio scm</h3>
+        <p class="price">15 000 FCFA</p>
+        <button onclick="addToCart('Lait kcjio scm',15000, 'picture/IMG-20251009-WA0052.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0053.jpg" alt="Gamme Meille">
+        <h3>Gamme Meille</h3>
+        <p class="price">35 000 FCFA</p>
+        <button onclick="addToCart('Gamme Meille',35000, 'picture/IMG-20251009-WA0053.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0054.jpg" alt="Shampooing et démêlant luxe Woman">
+        <h3>Shampooing et démêlant luxe Woman</h3>
+        <p class="price">4 000 FCFA</p>
+        <button onclick="addToCart('Shampooing et démêlant luxe Woman',4000, 'picture/IMG-20251009-WA0054.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0055.jpg" alt="Shampooing et démêlant luxe Woman">
+        <h3>Shampooing et démêlant luxe Woman</h3>
+        <p class="price">4 000 FCFA</p>
+        <button onclick="addToCart('Shampooing et démêlant luxe Woman',4000, 'picture/IMG-20251009-WA0055.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0056.jpg" alt="Serum collagen snail">
+        <h3>Sérum collagen snail</h3>
+        <p class="price">3 000 FCFA</p>
+        <button onclick="addToCart('Serum collagen snail',3000, 'picture/IMG-20251009-WA0056.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0057.jpg" alt="Sérum Disaar booster cheveux">
+        <h3>Sérum Disaar booster cheveux</h3>
+        <p class="price">3 000 FCFA</p>
+        <button onclick="addToCart('Sérum Disaar booster cheveux',3000, 'picture/IMG-20251009-WA0057.jpg')">Ajouter au panier</button>
+      </div>
+	 
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0058.jpg" alt="Kcjio scm gel douche tomate">
+        <h3>Kcjio scm gel douche tomate</h3>
+        <p class="price">10 000 FCFA</p>
+        <button onclick="addToCart('Kcjio scm gel douche tomate',10000, 'picture/IMG-20251009-WA0058.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0059.jpg" alt="Disaar crème soleil">
+        <h3>Disaar crème soleil</h3>
+        <p class="price">3 000 FCFA</p>
+        <button onclick="addToCart('Disaar crème soleil',3000, 'picture/IMG-20251009-WA0059.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0060.jpg" alt="Kcjio scm gel douche vitamine">
+        <h3>Kcjio scm gel douche vitamine</h3>
+        <p class="price">10 000 FCFA</p>
+        <button onclick="addToCart('Kcjio scm gel douche vitamine',10000, 'picture/IMG-20251009-WA0060.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0061.jpg" alt="Tca acid sérum Mooyam 45%">
+        <h3>Tca acid sérum Mooyam 45%</h3>
+        <p class="price">5 000 FCFA</p>
+        <button onclick="addToCart('Tca acid sérum Mooyam 45%',5000, 'picture/IMG-20251009-WA0061.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0062.jpg" alt="Gamme Purec Égyptian">
+        <h3>Gamme Purec Égyptian</h3>
+        <p class="price">25 000 FCFA</p>
+        <button onclick="addToCart('Gamme Purec Égyptian',25000, 'picture/IMG-20251009-WA0062.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0063.jpg" alt="Crème de visage Jhalak">
+        <h3>Crème de visage Jhalak</h3>
+        <p class="price">4 000 FCFA</p>
+        <button onclick="addToCart('Crème de visage Jhalak',4000, 'picture/IMG-20251009-WA0063.jpg')">Ajouter au panier</button>
+      </div>
+
+       <div class="product-card">
+        <img src="picture/IMG-20251009-WA0064.jpg" alt="Lotion quinto vert">
+        <h3>Lotion quinto vert</h3>
+        <p class="price">2 000 FCFA</p>
+        <button onclick="addToCart('Lotion quinto vert',2000, 'picture/IMG-20251009-WA0064.jpg')">Ajouter au panier</button>
+      </div>
+
+       <div class="product-card">
+        <img src="picture/IMG-20251009-WA0065.jpg" alt="Huile kojic et tomate">
+        <h3>Huile kojic et tomates</h3>
+        <p class="price">2 000 FCFA</p>
+        <button onclick="addToCart('Huile kojic et tomate',2000, 'picture/IMG-20251009-WA0065.jpg')">Ajouter au panier</button>
+      </div>
+
+       <div class="product-card">
+        <img src="picture/IMG-20251009-WA0066.jpg" alt="Vaseline Gluta-Hya">
+        <h3>Vaseline Gluta-Hya</h3>
+        <p class="price">7 500 FCFA</p>
+        <button onclick="addToCart('Vaseline Gluta-Hya',7500, 'picture/IMG-20251009-WA0066.jpg')">Ajouter au panier</button>
+      </div>
+
+       <div class="product-card">
+        <img src="picture/IMG-20251009-WA0067.jpg" alt="Pommade Paris">
+        <h3>Pommade Paris</h3>
+        <p class="price">2 000 FCFA</p>
+        <button onclick="addToCart('Pommade Paris',2000, 'picture/IMG-20251009-WA0067.jpg')">Ajouter au panier</button>
+      </div>
+
+       <div class="product-card">
+        <img src="picture/IMG-20251009-WA0070.jpg" alt="Lait Radiant">
+        <h3>Lait Radiant</h3>
+        <p class="price">10 000 FCFA</p>
+        <button onclick="addToCart('Lait Radiant',10000, 'picture/IMG-20251009-WA0070.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0071.jpg" alt="Gamme so Beautifu">
+        <h3>Gamme so Beautiful</h3>
+        <p class="price">20 500 FCFA</p>
+        <button onclick="addToCart('Gamme so Beautifu',20500, 'picture/IMG-20251009-WA0071.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0072.jpg" alt="Eau de Cologne babymed">
+        <h3>Eau de Cologne babymed</h3>
+        <p class="price">1 500 FCFA</p>
+        <button onclick="addToCart('Eau de Cologne babymed',1500, 'picture/IMG-20251009-WA0072.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0073.jpg" alt="Lait so beautiful">
+        <h3>Lait so beautiful</h3>
+        <p class="price">7 500 FCFA</p>
+        <button onclick="addToCart('Lait so beautiful',7500, 'picture/IMG-20251009-WA0073.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0074.jpg" alt="Lait jalousie">
+        <h3>Lait jalousie</h3>
+        <p class="price">4 000 FCFA</p>
+        <button onclick="addToCart('Lait jalousie',4000, 'picture/IMG-20251009-WA0074.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0075.jpg" alt="Lait Divina">
+        <h3>Lait Divina</h3>
+        <p class="price">2 000 FCFA</p>
+        <button onclick="addToCart('Lait Divina',2000, 'picture/IMG-20251009-WA0075.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0076.jpg" alt="Gamme Palmes">
+        <h3>Gamme Palmes</h3>
+        <p class="price">14 500 FCFA</p>
+        <button onclick="addToCart('Gamme Palmes',14500, 'picture/IMG-20251009-WA0076.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0077.jpg" alt="Savon Nila">
+        <h3>Savon Nila</h3>
+        <p class="price">1 500 FCFA</p>
+        <button onclick="addToCart('Savon Nila',1500, 'picture/IMG-20251009-WA0077.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251009-WA0078.jpg" alt="Beckon gamme">
+        <h3>Beckon gamme</h3>
+        <p class="price">3 000 FCFA</p>
+        <button onclick="addToCart('Beckon gamme',3000, 'picture/IMG-20251009-WA0078.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251010-WA0013.jpg" alt="Gel de douche Divina">
+        <h3>Gel de douche Divina</h3>
+        <p class="price">2 000 FCFA</p>
+        <button onclick="addToCart('Gel de douche Divina',2000, 'picture/IMG-20251010-WA0013.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251010-WA0014.jpg" alt="Crème de visage  Byphasse">
+        <h3>Crème de visage  Byphasse</h3>
+        <p class="price">5 000 FCFA</p>
+        <button onclick="addToCart('Crème de visage  Byphasse',5000, 'picture/IMG-20251010-WA0014.jpg')">Ajouter au panier</button>
+      </div>
+
+
+      <div class="product-card">
+        <img src="picture/IMG-20251010-WA0015.jpg" alt="Huile Evoluderm">
+        <h3>Huile Evoluderm</h3>
+        <p class="price">5 000 FCFA</p>
+        <button onclick="addToCart('Huile Evoluderm',5000, 'picture/IMG-20251010-WA0015.jpg')">Ajouter au panier</button>
+      </div>
+
+
+      <div class="product-card">
+        <img src="picture/IMG-20251010-WA0016.jpg" alt="Concentré Skin Free">
+        <h3>Concentré Skin Free</h3>
+        <p class="price">4 000 FCFA</p>
+        <button onclick="addToCart('Concentré Skin Free',4000, 'picture/IMG-20251010-WA0016.jpg')">Ajouter au panier</button>
+      </div>
+
+
+      <div class="product-card">
+        <img src="picture/IMG-20251010-WA0017.jpg" alt="Crème de visage Disaar collagen">
+        <h3>Crème de visage Disaar collagen</h3>
+        <p class="price">5 000 FCFA</p>
+        <button onclick="addToCart('Crème de visage Disaar collagen',5000, 'picture/IMG-20251010-WA0017.jpg')">Ajouter au panier</button>
+      </div>
+
+
+      <div class="product-card">
+        <img src="picture/IMG-20251010-WA0018.jpg" alt="Huile Mykmy">
+        <h3>Huile Mykmy</h3>
+        <p class="price">7 500 FCFA</p>
+        <button onclick="addToCart('Huile Mykmy',7500, 'picture/IMG-20251010-WA0018.jpg')">Ajouter au panier</button>
+      </div>
+
+
+      <div class="product-card">
+        <img src="picture/IMG-20251010-WA0019.jpg" alt="Huile K white">
+        <h3>Huile K white</h3>
+        <p class="price">7 500 FCFA</p>
+        <button onclick="addToCart('Huile K white',7500, 'picture/IMG-20251010-WA0019.jpg')">Ajouter au panier</button>
+      </div>
+
+
+      <div class="product-card">
+        <img src="picture/IMG-20251010-WA0020.jpg" alt="Huile open white">
+        <h3>Huile open white</h3>
+        <p class="price">7 500 FCFA</p>
+        <button onclick="addToCart('Huile open white',7500, 'picture/IMG-20251010-WA0020.jpg')">Ajouter au panier</button>
+      </div>
+
+
+      <div class="product-card">
+        <img src="picture/IMG-20251010-WA0021.jpg" alt="Huile Dermaman">
+        <h3>Huile Dermaman</h3>
+        <p class="price">7 500 FCFA</p>
+        <button onclick="addToCart('Huile Dermaman',7500, 'picture/IMG-20251010-WA0021.jpg')">Ajouter au panier</button>
+      </div>
+
+
+      <div class="product-card">
+        <img src="picture/IMG-20251010-WA0022.jpg" alt="Huile Av White">
+        <h3>Huile Av White</h3>
+        <p class="price">10 000 FCFA</p>
+        <button onclick="addToCart('Huile Av White',10000, 'picture/IMG-20251010-WA0022.jpg')">Ajouter au panier</button>
+      </div>
+
+      <div class="product-card">
+        <img src="picture/IMG-20251010-WA0023.jpg" alt="Glupatone Emission blanchissante">
+        <h3>Glupatone Emission blanchissante</h3>
+        <p class="price">4 000 FCFA</p>
+        <button onclick="addToCart('Glupatone Emission blanchissante',4000, 'picture/IMG-20251010-WA0023.jpg')">Ajouter au panier</button>
+      </div>
+
+
+      <div class="product-card">
+        <img src="picture/IMG-20251010-WA0024.jpg" alt="Déodorant matelot">
+        <h3>Déodorant matelot</h3>
+        <p class="price">2 000 FCFA</p>
+        <button onclick="addToCart('Déodorant matelot',2000, 'picture/IMG-20251010-WA0024.jpg')">Ajouter au panier</button>
+      </div>
+
+
+      <div class="product-card">
+        <img src="picture/IMG-20251010-WA0025.jpg" alt="Serum Malika">
+        <h3>Serum Malika</h3>
+        <p class="price">200 FCFA</p>
+        <button onclick="addToCart('Serum Malika',200, 'picture/IMG-20251010-WA0025.jpg')">Ajouter au panier</button>
+      </div>
+
+
+      <div class="product-card">
+        <img src="picture/IMG-20251010-WA0026.jpg" alt="Serum passion">
+        <h3>Serum passion</h3>
+        <p class="price">2 000 FCFA</p>
+        <button onclick="addToCart('Serum passion',2000, 'picture/IMG-20251010-WA0026.jpg')">Ajouter au panier</button>
+      </div>
+
+
+      <div class="product-card">
+        <img src="picture/IMG-20251010-WA0027.jpg" alt="Gommage golden Glow">
+        <h3>Gommage golden Glow</h3>
+        <p class="price">5 000 FCFA</p>
+        <button onclick="addToCart('Gommage golden Glow',5000, 'picture/IMG-20251010-WA0027.jpg')">Ajouter au panier</button>
+      </div>
+
+
+      <div class="product-card">
+        <img src="picture/IMG-20251010-WA0028.jpg" alt="Savon Crusader">
+        <h3>Savon Crusader</h3>
+        <p class="price">3 000 FCFA</p>
+        <button onclick="addToCart('Savon Crusader',3000, 'picture/IMG-20251010-WA0028.jpg')">Ajouter au panier</button>
+      </div>
+
+
+      <div class="product-card">
+        <img src="picture/IMG-20251010-WA0029.jpg" alt="Savon kojic San">
+        <h3>Savon kojic San</h3>
+        <p class="price">2 000 FCFA</p>
+        <button onclick="addToCart('Savon kojic San',2000, 'picture/IMG-20251010-WA0029.jpg')">Ajouter au panier</button>
+      </div>
+
+
+      <div class="product-card">
+        <img src="picture/IMG-20251010-WA0030.jpg" alt="Crème CocoButter américaine">
+        <h3>Crème CocoButter américaine</h3>
+        <p class="price">10 000 FCFA</p>
+        <button onclick="addToCart('Crème CocoButter américaine',10000, 'picture/IMG-20251010-WA0030.jpg')">Ajouter au panier</button>
+      </div>
+
+       <div class="product-card">
+        <img src="picture/IMG-20251010-WA0031.jpg" alt="Gommage Bismid vitamine C">
+        <h3>Gommage Bismid vitamine C</h3>
+        <p class="price">10 000 FCFA</p>
+        <button onclick="addToCart('Gommage Bismid vitamine C',10000, 'picture/IMG-20251010-WA0031.jpg')">Ajouter au panier</button>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 LUXE BEAUTE BANICO</p>
+    <p>Site développé par Idrissa DIARRA</p>
+  </footer>
+
+  <!-- SCRIPT pour recherche produit -->
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const products = document.querySelectorAll(".product-card");
+
+    searchInput.addEventListener("keyup", function() {
+      const filter = searchInput.value.toLowerCase();
+      products.forEach(product => {
+        const text = product.innerText.toLowerCase();
+        product.style.display = text.includes(filter) ? "block" : "none";
+      });
+    });
+  </script>
+
+  <!-- SCRIPT panier -->
+  <script src="cart.js"></script>
+
+  <!-- SCRIPT menu hamburger -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+  
+  <script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const productCount = document.querySelectorAll('.product-card').length;
+    document.getElementById('product-count').innerText = productCount;
+  });
+</script>
+
+
+
+
+</body></html>

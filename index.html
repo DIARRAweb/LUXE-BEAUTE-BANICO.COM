@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE BEAUTE BANICO - Accueil</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; margin:0; padding:0; background:#f5f5f5; color:#333;}
+    
+    /* HEADER & NAV */
+    header { position: relative; z-index: 100; }
+    .logo { font-size:1.8em; font-weight:bold; color:white; }
+    nav { display:flex; justify-content: space-between; align-items:center; max-width:1200px; margin:auto; padding:0 20px; position: relative; }
+    nav ul { list-style:none; display:flex; gap:20px; margin:0; padding:0;}
+    nav ul li a { color:white; text-decoration:none; font-weight:bold; padding:8px 15px; border-radius:8px; transition:0.3s; }
+    nav ul li a:hover { background: darkgreen; color:#ffd700; }
+    .hamburger { display: none; font-size: 2em; color: white; cursor: pointer; }
+
+    /* HERO */
+    .hero { background: url('hero-image.jpg') center/cover no-repeat; height:400px; display:flex; align-items:center; justify-content:center; }
+    .hero-content { text-align:center; background: rgba(0,0,0,0.4); padding:20px; border-radius:12px; color:white; }
+    .hero h1 { font-size:2.5em; margin-bottom:10px; }
+    .hero span { color: #ffd700; }
+    .hero p { font-size:1.2em; margin-bottom:15px; }
+    .hero .btn { padding:12px 25px; background: #ffd700; color:#333; text-decoration:none; font-weight:bold; border-radius:8px; transition:0.3s; }
+    .hero .btn:hover { background: #e6c200; }
+
+    /* CATEGORIES */
+    .categories { max-width:1200px; margin:40px auto; padding:0 20px; }
+    .categories h2 { text-align:center; margin-bottom:25px; font-size:2em; }
+    .category-list { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+    .category-card { background:white; padding:30px; font-size:1.3em; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); cursor:pointer; transition:0.3s; text-align:center; min-width:150px; }
+    .category-card:hover { transform: translateY(-5px); box-shadow:0 6px 15px rgba(0,0,0,0.2); }
+
+    /* PRODUITS EN VEDETTE */
+    .featured-products { max-width:1200px; margin:50px auto; padding:20px; text-align:center; }
+    .featured-products h2 { margin-bottom:30px; color:#333; }
+    .featured-grid { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
+    .featured-card { background:#f9f9f9; border-radius:12px; padding:15px; box-shadow:0 4px 12px rgba(0,0,0,0.1); width:250px; transition: transform 0.3s; }
+    .featured-card:hover { transform: translateY(-5px); }
+    .featured-card img { width:100%; border-radius:8px; object-fit:cover; margin-bottom:10px; }
+    .featured-card h3 { margin-bottom:10px; }
+    .featured-card p { font-weight:bold; color:green; margin-bottom:10px; }
+    .featured-card .btn { display:inline-block; padding:10px 15px; background:green; color:white; border-radius:8px; text-decoration:none; transition:0.3s; }
+    .featured-card .btn:hover { background:darkgreen; }
+
+    /* TESTIMONIALS */
+    .testimonials { max-width:1200px; margin:50px auto; padding:20px; text-align:center; }
+    .testimonials h2 { margin-bottom:30px; color:#333; }
+    .testimonial-grid { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
+    .testimonial-card { background:#f1f1f1; padding:20px; border-radius:12px; width:300px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+    .testimonial-card p:first-child { font-size:1.2em; margin-bottom:10px; }
+    .testimonial-card h4 { margin-top:10px; color:#555; }
+
+   /* FOOTER */
+footer {
+  position: fixed;       /* reste collé en bas */
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(51, 51, 51, 0.5); /* noir avec 50% de transparence */
+  color: white;
+  text-align: center;
+  padding: 8px 0;        /* hauteur réduite */
+  font-size: 0.9em;      /* texte légèrement plus petit */
+  z-index: 1000;
+}
+
+body {
+  margin-bottom: 50px; /* espace pour ne pas que le contenu soit caché derrière le footer */
+}
+
+    /* RESPONSIVE MENU */
+    @media (max-width: 768px) {
+      nav ul { 
+        display: none; 
+        flex-direction: column; 
+        width: 100%; 
+        background: rgba(0, 0, 0, 0.6); /* noir semi-transparent */
+        position: absolute; 
+        top: 60px; 
+        left: 0; 
+        padding: 10px 0; 
+        border-radius: 0 0 12px 12px; 
+        z-index: 200;
+      }
+      nav ul.active { display:flex; }
+      nav ul li { margin: 10px 0; text-align:center; }
+      nav ul li a { display:block; padding:10px 20px; }
+      .hamburger { display:block; }
+    }
+	
+	header {
+  position: fixed;   /* le ruban reste en haut quand tu descends */
+  top: 0;
+  left: 0;
+  width: 100%;       /* occupe toute la largeur */
+  background: green; /* même couleur que ton nav */
+  z-index: 1000;     /* reste au-dessus du contenu */
+}
+
+
+.product-counter {
+  text-align: center;
+  margin: 30px 0;
+  padding: 20px;
+  background: rgba(0, 128, 0, 0.1); /* fond vert très léger */
+  border-radius: 10px;
+}
+
+.product-counter h2 {
+  font-size: 1.8em;
+  color: green;
+  margin-bottom: 10px;
+}
+
+.product-counter p {
+  font-size: 2em;
+  font-weight: bold;
+  color: darkgreen;
+}
+
+
+.featured-slider {
+  overflow: hidden;
+  max-width: 100%;
+  margin: auto;
+}
+
+.ticker-wrapper {
+  overflow: hidden;
+  width: 100%;
+  padding: 10px 0;
+  background: #f9f9f9;
+  border-radius: 12px;
+}
+
+.ticker-wrapper {
+  overflow-x: auto; /* permet le scroll horizontal */
+  scroll-behavior: smooth; /* animation fluide */
+  -webkit-overflow-scrolling: touch; /* pour le swipe mobile */
+  display: flex;
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.ticker-track {
+  display: flex;
+  gap: 20px;
+}
+
+@media (max-width: 480px) {
+  .featured-card {
+    width: 70%; /* prend presque toute la largeur de l’écran */
+  }
+}
+
+
+.featured-card {
+  flex: 0 0 auto; /* ne pas rétrécir, cartes côte à côte */
+  width: 200px; /* peut être ajusté selon la taille */
+}
+
+
+.featured-card {
+  min-width: 250px;
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  flex-shrink: 0;
+  text-align: center;
+}
+.featured-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+.featured-card h3 { margin-bottom: 10px; }
+.featured-card p { color: green; font-weight: bold; }
+.featured-card .btn {
+  display: inline-block;
+  padding: 8px 12px;
+  background: green;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+/* Bouton retour en haut */
+  #topBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: none;
+    padding: 10px 15px;
+    font-size: 16px;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 2000;
+  }
+  #topBtn:hover {
+    background: darkgreen;
+  }
+
+  /* Footer modernisé */
+  footer {
+    margin-top: 50px;
+    text-align: center;
+    padding: 15px;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    font-size: 14px;
+    border-radius: 12px 12px 0 0;
+  }
+  footer a {
+    margin: 0 10px;
+    color: #ffd700;
+    text-decoration: none;
+  }
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+	
+  </style>
+  <link rel="icon" type="image/png" href="image/logo.png"> 
+</head>
+<body>
+  <header>
+    <nav>
+      <h1 class="logo">LUXE BEAUTE BANICO</h1>
+      <div class="hamburger" id="hamburger">☰</div>
+      <ul id="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="boutique.html">Boutique</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Bienvenue sur <span><BR>LUXE BEAUTE BANICO</span></h1>
+      <p>La plateforme qui connecte les commerçants et les clients au Mali 🇲🇱</p>
+      <a href="boutique.html" class="btn">Découvrir nos produits</a>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories">
+    <h2>Nos Catégories</h2>
+    <div class="category-list">
+      <div class="category-card">🍚 Alimentation</div>
+      <div class="category-card">👕 Habillement</div>
+      <div class="category-card">📱 Électronique</div>
+      <div class="category-card">🏠 Maison</div>
+    </div>
+  </section>
+
+  <!-- PRODUITS EN VEDETTE -->
+  <section class="featured-products">
+  <h2>Produits en vedette</h2>
+  <div class="ticker-wrapper">
+    <div class="ticker-track">
+      <!-- Produits originaux -->
+      <div class="featured-card">
+        <img src="picture/IMG-20251007-WA0168.jpg" alt="Lait Amlactin">
+        <h3>Lait Amlactin</h3>
+        <p>30 000FCFA</p>
+        <a href="boutique.html" class="btn">Voir le produit</a>
+      </div>
+
+      <div class="featured-card">
+        <img src="picture/IMG-20251007-WA0178.jpg" alt="Huill vaseline vitamine b3">
+        <h3>Huill vaseline vitamine b3</h3>
+        <p>7500 FCFA</p>
+        <a href="boutique.html" class="btn">Voir le produit</a>
+      </div>
+
+      <div class="featured-card">
+        <img src="picture/IMG-20251007-WA0177.jpg" alt="">
+        <h3>Huile Alpha arbitin 3plus Collagène</h3>
+        <p> 10 000FCFA</p>
+        <a href="boutique.html" class="btn">Voir le produit</a>
+      </div>
+
+      <div class="featured-card">
+        <img src="picture/IMG-20251007-WA0183.jpg" alt="Lait Evoluderm Corotte">
+        <h3>Lait Evoluderm Corotte</h3>
+        <p>5 000 FCFA</p>
+        <a href="boutique.html" class="btn">Voir le produit</a>
+      </div>
+      <div class="featured-card">
+        <img src="picture/IMG-20251007-WA0209.jpg" alt="Lait Nohooh">
+        <h3>Lait Nohooh</h3>
+        <p>12 500 FCFA</p>
+        <a href="boutique.html" class="btn">Voir le produit</a>
+      </div>
+
+      <div class="featured-card">
+        <img src="picture/IMG-20251007-WA0202.jpg" alt="Evoluderm gel nettoyant">
+        <h3>Evoluderm gel nettoyant</h3>
+        <p>5 000 FCFA</p>
+        <a href="boutique.html" class="btn">Voir le produit</a>
+      </div>
+     
+    </div>
+  </div>
+</section>
+
+  <!-- AVIS CLIENTS -->
+  <section class="testimonials">
+    <h2>Avis de nos clients</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <p>⭐⭐⭐⭐⭐</p>
+        <p>"Excellente qualité de produits et livraison rapide !"</p>
+        <h4>– Assétou SAMAKE.</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>⭐⭐⭐⭐⭐</p>
+        <p>"J'adore la variété des produits. Je recommande vivement !"</p>
+        <h4>– Mamoutou KDIO.</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>⭐⭐⭐⭐⭐</p>
+        <p>"Service client très réactif et produits conformes à la description."</p>
+        <h4>– Niagalé BAGAYOKO.</h4>
+      </div>
+    </div>
+  </section>
+  <section class="product-counter">
+  <h2>Découvrez nos produits phares !</h2>
+  <p>Explorez notre sélection et trouvez tout ce dont vous avez besoin pour vos achats quotidiens au meilleur prix 💚</p>
+</section>
+
+
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+  
+  <script>
+  function updateProductCount() {
+    // Compte le nombre de produits
+    const productCount = document.querySelectorAll('.product-card').length;
+    // Met à jour le texte dans l'élément
+    document.getElementById('product-count').innerText = productCount;
+  }
+
+  // Appelle la fonction au chargement de la page
+  window.addEventListener('DOMContentLoaded', updateProductCount);
+</script>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 LUXE BEAUTE BANICO | Développé par Idrissa DIARRA</p>
+  <p>
+    <a href="#">Facebook</a> | 
+    <a href="#">WhatsApp</a> | 
+    <a href="mailto:">Email</a>
+  </p>
+</footer>
+
+<!-- BOUTON RETOUR EN HAUT -->
+<button onclick="topFunction()" id="topBtn" style="display: none;">↑</button>
+
+<script>
+  // Bouton retour en haut
+  let topBtn = document.getElementById("topBtn");
+  window.onscroll = function() {
+    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+      topBtn.style.display = "block";
+    } else {
+      topBtn.style.display = "none";
+    }
+  };
+  function topFunction() {
+    document.body.scrollTop = 0;
+    document.documentElement.scrollTop = 0;
+  }
+</script>
+</body>
+</html>
